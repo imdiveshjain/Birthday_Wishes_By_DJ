@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pookie's Pics</title>
+  <link rel="shortcut icon" href="icon.png" type="image/x-icon">
+  <link rel="stylesheet" href="main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="drag-container">
+    <div id="spin-container">
+      <img src="har1.jpg" alt="">
+      <img src="har2.jpg" alt="">
+      <img src="har3.jpg" alt="">
+      <img src="har4.jpg" alt="">
+      <img src="har5.jpg" alt="">
+      <img src="har6.jpg" alt="">
+      <img src="har7.jpg" alt="">
+      <img src="har8.jpg" alt="">
+      <img src="har9.jpg" alt="">
+      <img src="har10.jpg" alt="">
+      <p id="birthdayText">Happy Birthday!</p>
+    </div>
+    <div id="ground"></div>
+  </div>
+  
+  <div id="music-container"></div>
+
+  <audio id="myAudio" autoplay playsinline>
+    <source src="setlove.mp3" type="audio/mpeg">
+    <source src="setlove.ogg" type="audio/ogg">
+  </audio>
+
+  <script src="main.js"></script>
+
+  <script>
+    window.onload = function() {
+      // ✅ get name from storage
+      var nama = localStorage.getItem("nama") || "Friend";
+      document.getElementById("birthdayText").textContent = "Happy Birthday " + nama;
+
+      // existing audio setup
+      var audio = document.getElementById("myAudio");
+      audio.muted = false;
+      audio.play().catch(function(e) {
+        console.log('Audio playback failed:', e);
+      });
+
+      // fireworks & hearts animation (your existing code)
+      const canvas = document.getElementById("canvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        // ... keep rest of your animation logic unchanged ...
+      }
+    };
+  </script>
+</body>
+</html>
